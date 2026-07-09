@@ -1,0 +1,89 @@
+<div class="page animate-fade-up">
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Applications</h1>
+      <p class="page-sub">Manage and track every application in real time</p>
+    </div>
+    <button class="btn btn-primary" id="btn-add-application" (click)="openAdd()">
+      <span>+</span> Add Application
+    </button>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters glass-card">
+    <div class="form-field search-field">
+      <span class="search-icon">⌕</span>
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Search company or role…"
+        [(ngModel)]="search"
+        (ngModelChange)="onSearchChange()"
+      />
+    </div>
+    <div class="form-field">
+      <select id="status-filter" [(ngModel)]="statusFilter" (ngModelChange)="onStatusChange()">
+        <option value="">All Statuses</option>
+        <option *ngFor="let s of statuses" [value]="s">{{ s | titlecase }}</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Loading shimmer -->
+  <div class="shimmer-rows" *ngIf="loading$ | async">
+    <div class="shimmer-row" *ngFor="let i of [1,2,3]"></div>
+  </div>
+
+  <!-- Table -->
+  <div class="glass-card table-wrap" *ngIf="!(loading$ | async)">
+    <table class="apps-table" *ngIf="(filteredApps$ | async)?.length; else empty">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Company</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let app of filteredApps$ | async; trackBy: trackApp" class="app-row">
+          <td class="id-cell">{{ app.id }}</td>
+          <td class="company-cell">
+            <div class="avatar">{{ app.company[0].toUpperCase() }}</div>
+            <span>{{ app.company }}</span>
+          </td>
+          <td>{{ app.role }}</td>
+          <td>
+            <span class="chip" [class]="statusClass(app.status)">
+              {{ app.status }}
+            </span>
+          </td>
+          <td class="muted">{{ app.appliedDate || '—' }}</td>
+          <td class="actions-cell">
+            <button class="icon-btn edit" (click)="openEdit(app)" title="Edit">✎</button>
+            <button class="icon-btn delete" (click)="onDelete(app)" title="Delete">✕</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #empty>
+      <div class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <h3>No applications found</h3>
+        <p>Try adjusting your filters or add a new application.</p>
+      </div>
+    </ng-template>
+  </div>
+</div>
+
+<!-- Dialog -->
+<app-app-form
+  *ngIf="showDialog"
+  [existingApp]="editApp"
+  (save)="onSave($event)"
+  (cancel)="closeDialog()"
+></app-app-form>

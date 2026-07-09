@@ -1,0 +1,60 @@
+<div class="dialog-backdrop" (click)="onBackdropClick($event)">
+  <div class="dialog animate-scale-in">
+    <div class="dialog-header">
+      <h2>{{ isEdit ? '✎ Edit Application' : '+ New Application' }}</h2>
+      <button class="close-btn" (click)="cancel.emit()">✕</button>
+    </div>
+
+    <form class="dialog-body" (ngSubmit)="onSubmit()">
+      <div class="form-field">
+        <label for="dlg-company">Company</label>
+        <input
+          id="dlg-company"
+          type="text"
+          placeholder="e.g. Google"
+          [(ngModel)]="company"
+          name="company"
+          required
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="dlg-role">Role</label>
+        <input
+          id="dlg-role"
+          type="text"
+          placeholder="e.g. Frontend Engineer"
+          [(ngModel)]="role"
+          name="role"
+          required
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="dlg-status">Status</label>
+        <select id="dlg-status" [(ngModel)]="status" name="status">
+          <option *ngFor="let s of statuses" [value]="s">{{ s | titlecase }}</option>
+        </select>
+      </div>
+
+      <!-- Status preview chip -->
+      <div class="chip-preview">
+        <span class="chip" [class]="status">{{ status }}</span>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" (click)="cancel.emit()">Cancel</button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          id="btn-save-application"
+          [disabled]="!company.trim() || !role.trim()"
+        >
+          {{ isEdit ? 'Save Changes' : 'Add Application' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

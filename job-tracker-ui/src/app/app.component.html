@@ -1,0 +1,50 @@
+<div class="shell">
+  <!-- ── Sidebar ─────────────────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">🎯</span>
+      <div>
+        <div class="brand-name">JobTracker</div>
+        <div class="brand-sub">Application Hub</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a
+        *ngFor="let item of navItems"
+        class="nav-item"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+      >
+        <span class="nav-icon">{{ item.icon }}</span>
+        <span>{{ item.label }}</span>
+      </a>
+    </nav>
+
+    <div class="live-badge" [class.connected]="isLive">
+      <span class="live-dot"></span>
+      <span>{{ isLive ? 'Live' : 'Connecting...' }}</span>
+    </div>
+  </aside>
+
+  <!-- ── Main content ───────────────────────────────────────────────────── -->
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+<!-- ── Toast Overlay ──────────────────────────────────────────────────────── -->
+<div class="toast-container">
+  <div
+    *ngFor="let t of toasts$ | async; trackBy: trackToast"
+    class="toast"
+    [ngClass]="t.type"
+    (click)="dismiss(t.id)"
+  >
+    <span class="toast-icon">
+      {{ t.type === 'success' ? '✓' : t.type === 'error' ? '✕' : 'ℹ' }}
+    </span>
+    <span>{{ t.message }}</span>
+  </div>
+</div>

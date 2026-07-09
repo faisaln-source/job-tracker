@@ -1,0 +1,69 @@
+<div class="page animate-fade-up">
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-sub">Real-time view of your job search progress</p>
+    </div>
+    <a routerLink="/applications" class="btn btn-primary">
+      <span>⊞</span> All Applications
+    </a>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div
+      class="stat-card glass-card"
+      *ngFor="let s of stats$ | async"
+      [style.--card-color]="s.color"
+    >
+      <div class="stat-icon">{{ s.icon }}</div>
+      <div class="stat-value">{{ s.value }}</div>
+      <div class="stat-label">{{ s.label }}</div>
+      <div class="stat-bar">
+        <div class="stat-bar-fill" [style.background]="s.color" [style.width.%]="s.value > 0 ? 100 : 0"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Recent Applications</h2>
+      <a routerLink="/applications" class="btn btn-ghost" style="font-size:0.8rem; padding:6px 14px;">View all →</a>
+    </div>
+
+    <div class="glass-card recent-table-wrap" *ngIf="(apps$ | async)?.length; else empty">
+      <table class="recent-table">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let app of recentApps$ | async">
+            <td class="company-cell">
+              <div class="company-avatar">{{ app.company[0].toUpperCase() }}</div>
+              <span>{{ app.company }}</span>
+            </td>
+            <td>{{ app.role }}</td>
+            <td><span class="chip" [class]="statusClass(app.status)">{{ app.status }}</span></td>
+            <td class="muted">{{ app.appliedDate || '—' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #empty>
+      <div class="empty-state glass-card">
+        <div class="empty-icon">🎯</div>
+        <h3>No applications yet</h3>
+        <p>Start by adding your first job application.</p>
+        <a routerLink="/applications" class="btn btn-primary">Add Application</a>
+      </div>
+    </ng-template>
+  </div>
+</div>

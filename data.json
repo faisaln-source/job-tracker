@@ -1,0 +1,22 @@
+{
+  "applications": [
+    {
+      "id": 1,
+      "company": "UST",
+      "role": "SDE Intern",
+      "status": "applied"
+    },
+    {
+      "id": 2,
+      "company": "nvidia",
+      "role": "lead 3",
+      "status": "applied"
+    },
+    {
+      "id": 3,
+      "company": "Meta",
+      "role": "SDE Intern",
+      "status": "applied"
+    }
+  ]
+}
